@@ -3,6 +3,12 @@
 Personal space for folders and notebooks. Create nested folders, then keep
 notebooks with text, code, drawings and PDF pages inside.
 
+## Screenshots
+
+![Insait Jotbook, home page with folders and notebooks](Screenshot%202026-11-27%20000513.png)
+
+![Insait Jotbook, notebook page](Screenshot%202026-11-27%20003249.png)
+
 ## Features
 
 - Nested folders and notebooks with search
