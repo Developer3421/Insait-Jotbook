@@ -1,0 +1,48 @@
+/* Minimal personal header/footer — Insait light theme */
+:root{--header-h:calc(52px + env(safe-area-inset-top,0px))}
+body{margin:0}
+.app-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;height:var(--header-h);padding:env(safe-area-inset-top,0px) 28px 0;background:#fff;border-bottom:1px solid #e8d9ff;position:sticky;top:0;z-index:50}
+.app-header::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#450a7d,#6a0dad,#ff6b00)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#241243;font-weight:800;font-size:18px}
+.brand-icon{width:26px;height:26px;object-fit:contain;border-radius:6px;flex-shrink:0}
+.brand .dot{color:#ff6b00}
+.brand .insait{color:#6a0dad}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;align-items:center;gap:2px;background:#faf7ff;border:1px solid #e8d9ff;border-radius:10px;padding:2px}
+.lang-switch button{border:0;background:transparent;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:800;color:#7a6b99;cursor:pointer}
+.lang-switch button.active{background:linear-gradient(90deg,#6a0dad,#ff6b00);color:#fff}
+.user-chip{display:flex;align-items:center;gap:8px;background:#faf7ff;border:1px solid #e8d9ff;border-radius:99px;padding:4px 12px 4px 4px;max-width:220px}
+.user-chip .avatar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6a0dad,#ff6b00);color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
+.user-chip .user-name{font-size:13px;font-weight:700;color:#450a7d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-form{display:inline-flex;margin:0}
+.logout{display:flex;align-items:center;gap:7px;text-decoration:none;color:#7a6b99;font-family:inherit;font-weight:600;font-size:14px;border:1px solid #e8d9ff;border-radius:10px;padding:7px 14px;background:#faf7ff;cursor:pointer}
+.logout:hover{color:#cc5500;border-color:#ff6b00}
+main{display:block}
+.app-footer{text-align:center;color:#a393c7;font-size:13px;padding:22px 16px 30px}
+@media(max-width:700px){
+  :root{--header-h:calc(48px + env(safe-area-inset-top,0px))}
+  .app-header{
+    padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right));
+  }
+  .brand{font-size:15px;gap:6px}
+  .brand-icon{width:24px;height:24px}
+  .logout span{display:none}
+  .logout{padding:8px 10px}
+  .user-chip .user-name{display:none}
+  .user-chip{padding:4px}
+  .lang-switch button{padding:5px 6px;font-size:11px}
+  .app-footer{
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right));
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+}
+@media(max-width:400px){
+  .user-chip{display:none}
+  .brand{font-size:14px}
+  .brand-icon{width:22px;height:22px}
+  .header-right{gap:6px}
+  .lang-switch button{padding:5px;font-size:10px}
+  .logout{padding:8px}
+}

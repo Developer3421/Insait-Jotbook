@@ -1,0 +1,130 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = L["index.title"];
+}
+<link rel="stylesheet" href="~/css/notebooks.css" asp-append-version="true" />
+<div class="app-shell" id="appShell">
+  <aside class="side" aria-label="@L["index.sidebar"]">
+    <div class="side-brand">
+      <span class="side-mark" aria-hidden="true">📓</span>
+      <span class="side-brand-copy"><strong>Insait</strong><small>Jotbook</small></span>
+      <button type="button" class="side-close icon-button" id="sideClose" aria-label="@L["index.closeMenu"]">✕</button>
+    </div>
+
+    <div class="side-create">
+      <button type="button" class="side-create-main" id="sideNew">
+        <span class="side-emoji" aria-hidden="true">✏️</span>
+        <span>@L["index.newNotebookLabel"]</span>
+      </button>
+      <button type="button" class="side-create-sub" id="sideNewFolder">
+        <span class="side-emoji" aria-hidden="true">📁</span>
+        <span>@L["index.newFolderLabel"]</span>
+      </button>
+    </div>
+
+    <nav class="side-nav" aria-label="@L["index.navAria"]">
+      <a class="side-link@(string.IsNullOrEmpty(HttpContext.Request.Query["folder"]) ? " active" : "")" href="/">
+        <span class="side-emoji" aria-hidden="true">🏠</span>
+        <span>@L["common.home"]</span>
+      </a>
+      <div class="side-label"><span>@L["index.folders"]</span></div>
+      <div class="tree" id="sideTree"></div>
+    </nav>
+
+    <div class="side-foot">
+        <div class="storage">
+          <div class="storage-head"><span>@L["index.storage"]</span><strong id="stStorage">—</strong></div>
+          <div class="meter"><span id="stMeter"></span></div>
+          <small id="stQuota">@L["index.quota"]: —</small>
+          <small id="stUser">@L["index.account"]</small>
+        </div>
+    </div>
+  </aside>
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="main">
+    <header class="content-top">
+      <button type="button" class="icon-button menu-toggle" id="menuToggle" aria-label="@L["index.openMenu"]">☰</button>
+      <nav class="crumbs" id="crumbs" aria-label="@L["index.navAria"]"></nav>
+      <div class="top-actions">
+        <button type="button" class="btn btn-ghost" id="btnNewFolder">@L["index.newFolder"]</button>
+        <button type="button" class="btn btn-primary" id="btnNew">@L["index.newNotebook"]</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="page-head">
+        <div class="page-copy">
+          <span class="eyebrow">@L["index.eyebrow"]</span>
+          <h1>@L["index.h1a"] <em>@L["index.h1b"]</em> @L["index.h1c"]</h1>
+          <p class="lede">@L["index.lede"]</p>
+        </div>
+        <div class="overview" aria-label="@L["index.overview"]">
+          <div><strong id="stFolders">0</strong><span>@L["index.foldersLabel"]</span></div>
+          <div><strong id="stCount">0</strong><span>@L["index.notebooksLabel"]</span></div>
+          <div><strong id="stPages">0</strong><span>@L["index.pagesLabel"]</span></div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-box">
+          <span class="search-emoji" aria-hidden="true">🔍</span>
+          <input id="search" type="search" placeholder="@L["index.search"]" aria-label="@L["index.search"]" />
+        </div>
+        <div class="filter" id="filter" role="group" aria-label="@L["index.paperFilter"]">
+          <button class="active" data-f="all">@L["index.filterAll"]</button>
+          <button data-f="lined">@L["index.filterLined"]</button>
+          <button data-f="grid">@L["index.filterGrid"]</button>
+          <button data-f="blank">@L["index.filterBlank"]</button>
+        </div>
+      </section>
+
+      <section class="explorer-section">
+        <div class="section-head"><h2>@L["index.folders"]</h2><span class="count" id="folderCount">0</span></div>
+        <div id="folders" class="folder-grid"></div>
+        <p class="section-empty" id="folderEmpty" hidden>@L["index.folderEmpty"]</p>
+      </section>
+
+      <section class="explorer-section">
+        <div class="section-head"><h2>@L["index.notebooks"]</h2><span class="count" id="nbCount">0</span></div>
+        <div id="grid" class="grid"></div>
+        <p class="empty-hint" id="emptyHint" hidden>@L["index.notebookEmpty"]</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg" class="dlg">
+  <form method="dialog" class="dlg-form">
+    <div class="dlg-head">
+      <span class="dlg-icon" aria-hidden="true">📓</span>
+      <div><h3>@L["index.newNotebookTitle"]</h3><p class="muted">@L["index.newNotebookHint"]</p></div>
+    </div>
+    <p class="dlg-location">@L["index.location"] <b id="dlgWhere">@L["common.home"]</b></p>
+    <label>@L["index.name"]<input id="nbName" placeholder="@L["index.notebookNamePlaceholder"]" required maxlength="60" /></label>
+    <label>@L["index.paper"]
+      <select id="nbPaper">
+        <option value="lined">@L["paper.lined"]</option>
+        <option value="grid">@L["paper.grid"]</option>
+        <option value="blank">@L["paper.blank"]</option>
+      </select>
+    </label>
+    <menu><button value="cancel" class="btn btn-ghost">@L["index.cancel"]</button><button id="dlgCreate" value="default" class="btn btn-primary">@L["index.create"]</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlgFolder" class="dlg">
+  <form method="dialog" class="dlg-form">
+    <div class="dlg-head">
+      <span class="dlg-icon" aria-hidden="true">📁</span>
+      <div><h3>@L["index.newFolderTitle"]</h3><p class="muted">@L["index.folderHint"] <b id="dlgFolderWhere">@L["common.home"]</b></p></div>
+    </div>
+    <label>@L["index.folderName"]<input id="folderName" placeholder="@L["index.folderNamePlaceholder"]" required maxlength="80" /></label>
+    <menu><button value="cancel" class="btn btn-ghost">@L["index.cancel"]</button><button id="dlgFolderCreate" value="default" class="btn btn-primary">@L["index.create"]</button></menu>
+  </form>
+</dialog>
+
+<script src="~/js/store.js" asp-append-version="true"></script>
+<script src="~/js/index.js" asp-append-version="true"></script>

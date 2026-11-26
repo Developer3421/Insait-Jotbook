@@ -1,0 +1,30 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# Local account secrets, user data and credentials must never be committed.
+accounts/
+App_Data/
+*.env
+*.env.*
+*.pfx
+*.key
+
+# IDE / editor files and local user settings
+.idea/
+.vs/
+*.csproj.user
+*.pubxml.user
+*.user
+
+# Publish profiles often contain deployment credentials
+*.pubxml
+
+# Build/publish output and archives
+publish/
+*.zip
+
+# Separate legacy site, not part of this app
+insaitapps/

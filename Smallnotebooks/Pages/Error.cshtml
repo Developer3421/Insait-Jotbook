@@ -1,0 +1,15 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = L["error.title"];
+}
+
+<h1 class="text-danger">@L["error.heading"]</h1>
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@L["error.requestId"]:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+<p>@L["error.devBody"]</p>
+<p>@L["error.devWarning"]</p>

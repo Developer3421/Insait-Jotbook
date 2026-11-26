@@ -1,0 +1,75 @@
+@page
+@model Smallnotebooks.Pages.NotebookModel
+@{
+    ViewData["Title"] = L["editor.title"];
+}
+  <link rel="stylesheet" href="~/css/editor.css" asp-append-version="true" />
+<div class="ed-shell">
+  <header class="ed-top">
+    <div class="ed-heading">
+      <a id="backLink" href="/" class="ed-back" title="@L["editor.back"]" aria-label="@L["editor.back"]">←</a>
+      <div class="ed-title-copy">
+        <span class="ed-kicker">@L["editor.kicker"]</span>
+        <h1 id="nbTitle"></h1>
+      </div>
+    </div>
+    <div class="ed-top-actions">
+      <span class="save-state" id="saveState"><i></i><span id="saveStateText">@L["editor.saved"]</span></span>
+      <span class="ed-vsep"></span>
+      <label class="ed-btn" title="@L["editor.pdfPage"]"><span aria-hidden="true">📄</span><span>@L["editor.import"]</span>
+        <input type="file" id="pdfFile" accept="application/pdf" hidden />
+      </label>
+      <button type="button" id="btnPage" class="ed-btn"><span aria-hidden="true">📄</span><span>@L["editor.newPage"]</span></button>
+      <button type="button" id="btnPdf" class="ed-btn primary" title="@L["editor.downloadPdfTitle"]"><span aria-hidden="true">⬇️</span><span id="btnPdfLabel">@L["editor.downloadPdf"]</span></button>
+    </div>
+  </header>
+
+  <div class="ed-formatbar">
+    <div class="fmt-group" role="group" aria-label="@L["editor.formatGroup"]">
+      <button type="button" id="btnBold" class="fmt-btn" title="@L["editor.bold"]" aria-label="@L["editor.bold"]"><b>B</b></button>
+      <button type="button" id="btnItalic" class="fmt-btn" title="@L["editor.italic"]" aria-label="@L["editor.italic"]"><i>I</i></button>
+      <button type="button" id="btnUnderline" class="fmt-btn" title="@L["editor.underline"]" aria-label="@L["editor.underline"]"><u>U</u></button>
+      <span class="fmt-sep"></span>
+      <button type="button" id="btnNormal" class="fmt-btn wide" title="@L["editor.normalTitle"]">@L["editor.normal"]</button>
+      <select id="fontSize" class="font-size" title="@L["editor.fontSize"]" aria-label="@L["editor.fontSize"]">
+        <option value="">Aa</option>
+        <option value="14">14</option>
+        <option value="16">16</option>
+        <option value="18">18</option>
+        <option value="20">20</option>
+        <option value="24">24</option>
+        <option value="28">28</option>
+        <option value="32">32</option>
+      </select>
+    </div>
+    <span class="format-hint">@L["editor.formatHint"]</span>
+  </div>
+
+  <div class="ed-main">
+    <aside class="ed-rail" aria-label="@L["editor.tools"]">
+      <span class="rail-label">@L["editor.insert"]</span>
+      <button type="button" class="rail-btn" data-add="text" title="@L["editor.text"]" aria-label="@L["editor.text"]"><span aria-hidden="true">📝</span></button>
+      <button type="button" class="rail-btn" data-add="code" title="@L["editor.code"]" aria-label="@L["editor.code"]"><span aria-hidden="true">💻</span></button>
+      <button type="button" class="rail-btn" data-add="table" title="@L["editor.table"]" aria-label="@L["editor.table"]"><span aria-hidden="true">📊</span></button>
+      <span class="rail-sep"></span>
+      <span class="rail-label">@L["editor.ink"]</span>
+      <button type="button" id="btnDraw" class="rail-btn" title="@L["editor.draw"]" aria-label="@L["editor.draw"]"><span aria-hidden="true">✏️</span></button>
+      <button type="button" id="btnErase" class="rail-btn" title="@L["editor.eraser"]" aria-label="@L["editor.eraser"]"><span aria-hidden="true">🧽</span></button>
+      <label class="rail-btn color-btn" title="@L["editor.penColor"]">
+        <input type="color" id="penColor" value="#1e3a8a" aria-label="@L["editor.penColor"]" />
+      </label>
+      <button type="button" id="btnClearDraw" class="rail-btn" title="@L["editor.clearDrawing"]" aria-label="@L["editor.clearDrawing"]"><span aria-hidden="true">🧹</span></button>
+    </aside>
+
+    <div class="ed-stage">
+      <div class="ed-pages-bar" id="pagesBar"></div>
+      <div class="desk"><div class="sheet-wrap" id="sheetWrap"><div id="sheet" class="sheet lined"><canvas id="draw"></canvas><div id="layer"></div></div></div></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="~/js/store.js" asp-append-version="true"></script>
+<script src="~/js/editor.js" asp-append-version="true"></script>
